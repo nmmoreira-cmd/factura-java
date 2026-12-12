@@ -9,6 +9,9 @@ public class ValidadorClave {
         if (!clave.chars().anyMatch(Character::isUpperCase)) {
             return false;
         }
-        return clave.chars().anyMatch(Character::isDigit);
+        if (!clave.chars().anyMatch(Character::isDigit)) {
+            return false;
+        }
+        return !clave.contains(cedula);
     }
 }
