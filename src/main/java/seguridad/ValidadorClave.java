@@ -3,6 +3,9 @@ package seguridad;
 public class ValidadorClave {
 
     public boolean esValida(String clave, String cedula) {
-        return clave.length() >= 12;
+        if (clave.length() < 12) {
+            return false;
+        }
+        return clave.chars().anyMatch(Character::isUpperCase);
     }
 }
