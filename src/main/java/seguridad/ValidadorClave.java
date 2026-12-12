@@ -11,12 +11,24 @@ public class ValidadorClave {
         if (clave.length() < LONGITUD_MINIMA) {
             return false;
         }
-        if (!clave.chars().anyMatch(Character::isUpperCase)) {
+        if (!tieneMayuscula(clave)) {
             return false;
         }
-        if (!clave.chars().anyMatch(Character::isDigit)) {
+        if (!tieneNumero(clave)) {
             return false;
         }
-        return !clave.contains(cedula);
+        return !contieneCedula(clave, cedula);
+    }
+
+    private boolean tieneMayuscula(String clave) {
+        return clave.chars().anyMatch(Character::isUpperCase);
+    }
+
+    private boolean tieneNumero(String clave) {
+        return clave.chars().anyMatch(Character::isDigit);
+    }
+
+    private boolean contieneCedula(String clave, String cedula) {
+        return clave.contains(cedula);
     }
 }
