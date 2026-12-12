@@ -6,6 +6,9 @@ public class ValidadorClave {
         if (clave.length() < 12) {
             return false;
         }
-        return clave.chars().anyMatch(Character::isUpperCase);
+        if (!clave.chars().anyMatch(Character::isUpperCase)) {
+            return false;
+        }
+        return clave.chars().anyMatch(Character::isDigit);
     }
 }
